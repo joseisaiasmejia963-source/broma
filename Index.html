@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Cargando...</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+    }
+    img {
+      position: absolute;
+      width: 150px;
+    }
+  </style>
+</head>
+<body>
+
+<script>
+const imagenes = [
+  "https://i.imgur.com/8Km9tLL.jpg",
+  "https://i.imgur.com/J5LVHEL.jpg",
+  "https://i.imgur.com/3ZQ3ZQF.png"
+];
+
+let intervalo = setInterval(() => {
+  const img = document.createElement("img");
+  img.src = imagenes[Math.floor(Math.random() * imagenes.length)];
+  img.style.left = Math.random() * window.innerWidth + "px";
+  img.style.top = Math.random() * window.innerHeight + "px";
+  document.body.appendChild(img);
+}, 150);
+
+setTimeout(() => {
+  clearInterval(intervalo);
+}, 5000);
+</script>
+
+</body>
+</html>
